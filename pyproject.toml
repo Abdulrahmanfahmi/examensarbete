@@ -13,3 +13,5 @@ dependencies = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = "-m 'not api'"
+markers = ["api: test som anropar SCB:s riktiga API (kräver internet)"]
