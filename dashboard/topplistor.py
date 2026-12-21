@@ -16,4 +16,4 @@ def visa(ar, arsdata):
     with hoger:
         st.subheader(f"10 som krymper mest {ar}")
         botten = arsdata.nsmallest(10, "flyttnetto")[["kommun", "flyttnetto"]]
-        st.altair_chart(stapeldiagram(botten, ORANGE, storst_forst=False), width="stretch")
+        st.altair_chart(stapeldiagram(botten, ORANGE), width="stretch")
