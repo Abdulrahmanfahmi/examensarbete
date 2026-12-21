@@ -4,18 +4,32 @@ from installningar import BLA, ORANGE
 
 
 def stapeldiagram(df, farg, storst_forst=True):
-    """Stapeldiagram över kommuner, sorterat efter storlek, med siffror på staplarna."""
+    """Liggande staplar: kommunnamnen står rakt, siffror vid staplarna."""
+    lagst = min(float(df["flyttnetto"].min()), 0)
+    hogst = max(float(df["flyttnetto"].max()), 0)
+    marginal = 0.12 * (hogst - lagst)
+    spann = [
+        lagst - marginal if lagst < 0 else lagst,
+        hogst + marginal if hogst > 0 else hogst,
+    ]
+
     bas = alt.Chart(df).encode(
-        x=alt.X("kommun:N", sort="-y" if storst_forst else "y", title=None),
-        y=alt.Y("flyttnetto:Q", title="Flyttnetto (personer)"),
+        y=alt.Y("kommun:N", sort="-x" if storst_forst else "x", title=None),
+        x=alt.X(
+            "flyttnetto:Q",
+            title="Flyttnetto (personer)",
+            scale=alt.Scale(domain=spann),
+        ),
         tooltip=["kommun", "flyttnetto"],
     )
     staplar = bas.mark_bar(color=farg)
     siffror = bas.mark_text(
-        dy=-6 if storst_forst else 12, color="#cccccc", fontSize=11
+        align="left" if storst_forst else "right",
+        dx=4 if storst_forst else -4,
+        color="#cccccc",
+        fontSize=11,
     ).encode(text="flyttnetto:Q")
-    return staplar + siffror
-
+    return (staplar + siffror).properties(height=300)
 
 def linjediagram(kommundata):
     """Linjer för inflyttning och utflyttning per år."""
