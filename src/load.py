@@ -17,7 +17,6 @@ def senaste_api_fil():
 
 def main():
     fil = senaste_api_fil()
-    # SCB:s CSV är i Windows-1252, inte UTF-8
     df = pd.read_csv(fil, encoding="cp1252")
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
