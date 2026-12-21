@@ -42,10 +42,10 @@ def linjediagram(kommundata):
 
 
 def nettodiagram(kommundata):
-    """Flyttnetto per år: blå om positivt, orange om negativt."""
+    """Flyttnetto per år, liggande: blå åt höger om positivt, orange åt vänster om negativt."""
     return alt.Chart(kommundata).mark_bar().encode(
-        x=AR,
-        y=alt.Y("flyttnetto:Q", title=TITEL),
+        y=alt.Y("ar:O", title=None),
+        x=alt.X("flyttnetto:Q", title=TITEL),
         color=alt.condition(alt.datum.flyttnetto >= 0, alt.value(BLA), alt.value(ORANGE)),
         tooltip=["ar", "flyttnetto"],
     )
